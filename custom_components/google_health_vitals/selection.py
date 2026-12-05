@@ -26,8 +26,10 @@ def latest_daily[T: _HasDate](payloads: Iterable[T]) -> T | None:
     return max(payloads, key=_date_key, default=None)
 
 
-def parse_time(value: str | None) -> datetime | None:
-    """Parse an RFC 3339 timestamp from the API."""
+def parse_time(value: str | datetime | None) -> datetime | None:
+    """Parse an RFC 3339 timestamp from the API, or pass through a datetime."""
+    if isinstance(value, datetime):
+        return value
     if not value:
         return None
     try:

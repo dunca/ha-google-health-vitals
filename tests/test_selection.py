@@ -106,6 +106,8 @@ def test_stage_minutes_classic_session_is_unknown() -> None:
 
 
 def test_parse_time() -> None:
+    moment = datetime(2026, 10, 3, 4, 1, tzinfo=UTC)
+    assert selection.parse_time(moment) is moment
     assert selection.parse_time("2026-10-03T04:01:00Z").hour == 4
     assert selection.parse_time("not a time") is None
     assert selection.parse_time(None) is None
